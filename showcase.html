@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zafaf Studio AI v2.0.0 — Portfolio Case Study</title>
+  <style>
+    :root {
+      --bg: #09090d;
+      --surface: #12121b;
+      --surface-2: #181726;
+      --border: rgba(255, 255, 255, 0.1);
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --emerald: #34d399;
+      --sky: #38bdf8;
+      --text: #f5f3ef;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #1c1829 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      border: 1px solid rgba(245, 185, 66, 0.45); background: var(--gold-soft); color: #fde68a;
+    }
+    .lang-btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 8px 16px; border-radius: 12px; font-weight: 700; font-size: 0.85rem;
+    }
+    .lang-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .hero {
+      background: linear-gradient(145deg, #191628, #101018);
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      border-radius: 28px; padding: 42px 32px; text-align: center; margin-bottom: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.9rem); line-height: 1.25; margin: 14px 0;
+      background: linear-gradient(90deg, #fef08a, #f5b942, #fb923c);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 780px; margin: 0 auto 24px; color: #d4d4d8; font-size: 1.03rem; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; text-align: center;
+    }
+    .stat-val { font-size: 1.6rem; font-weight: 800; color: var(--gold); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .section-title {
+      font-size: 1.35rem; font-weight: 800; margin: 34px 0 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before {
+      content: ""; width: 6px; height: 24px; border-radius: 99px; background: var(--gold);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; color: #fde68a; margin-bottom: 10px; }
+    .card p, .card li { color: #d4d4d8; font-size: 0.92rem; }
+    .card ul { padding-inline-start: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+    .arch-box {
+      background: #0d0d14; border: 1px solid var(--border); border-radius: 22px;
+      padding: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+    }
+    .node {
+      background: var(--surface-2); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px; padding: 14px;
+    }
+    .node strong { display: block; color: var(--sky); font-size: 0.9rem; margin-bottom: 4px; }
+    .node span { font-size: 0.82rem; color: #d4d4d8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+    .tag {
+      padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: #e4e4e7;
+    }
+    .honest {
+      margin-top: 28px; background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 20px; padding: 18px 22px;
+      font-size: 0.9rem; color: #d1fae5;
+    }
+    footer {
+      margin-top: 42px; text-align: center; color: var(--muted); font-size: 0.82rem;
+      border-top: 1px solid var(--border); padding-top: 20px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <span>Zafaf Studio AI</span>
+        <span class="badge">v2.0.0 Case Study</span>
+      </div>
+      <button class="lang-btn" id="toggleLang" type="button">Switch to English</button>
+    </div>
+
+    <!-- ARABIC VIEW -->
+    <div id="view-ar">
+      <section class="hero">
+        <span class="badge">تطبيق سطح مكتب Windows مستقل • ذكاء اصطناعي محلي 100%</span>
+        <h1>Zafaf Studio AI — استوديو مونتاج الأعراس بالذكاء الاصطناعي المحلي</h1>
+        <p>
+          نظام هندسي متكامل لسطح المكتب يجمع بين نماذج ONNX المحلية (CLIP وYOLOS)، ومزامنة إيقاع الموسيقى (Beat Sync)،
+          وإخراج 4K و9:16 بتسريع NVIDIA NVENC، وتصدير مشاريع Premiere Pro وDaVinci Resolve — بدون رفع أي ملف للإنترنت.
+        </p>
+        <div class="tags">
+          <span class="tag">Electron + React 19</span>
+          <span class="tag">Node.js + Express 5</span>
+          <span class="tag">ONNX Runtime (CLIP &amp; YOLOS)</span>
+          <span class="tag">FFmpeg + NVIDIA NVENC</span>
+          <span class="tag">Premiere XML / FCPXML / EDL</span>
+          <span class="tag">Offline Ed25519 Licensing</span>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card"><div class="stat-val">100%</div><div class="stat-lbl">معالجة محلية بدون إنترنت</div></div>
+        <div class="stat-card"><div class="stat-val">41 / 41</div><div class="stat-lbl">اختبار آلي ناجح (Unit/AI/E2E/Win)</div></div>
+        <div class="stat-card"><div class="stat-val">~1.85s</div><div class="stat-lbl">زمن تشغيل النسخة المغلّفة</div></div>
+        <div class="stat-card"><div class="stat-val">4K + 9:16</div><div class="stat-lbl">إخراج GPU NVENC + AI Reframe</div></div>
+      </section>
+
+      <h2 class="section-title">أبرز المكونات الهندسية</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. الذكاء الاصطناعي المحلي (ONNX بدون Python)</h3>
+          <ul>
+            <li><strong>CLIP Vision (q8):</strong> تصنيف تقديري لفصول الزفاف الستة وتقدير الجمالية وعزل اللقطات غير الصالحة.</li>
+            <li><strong>YOLOS Detector (q8):</strong> كشف الأشخاص والعروسين والكعكة وحساب مركز الكادر للقص العمودي 9:16.</li>
+            <li><strong>حماية SHA-256:</strong> فحص سلامة ملفات النماذج وتحديثها مع تراجع تلقائي عند أي تلف.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. إخراج سينمائي وتسريع GPU</h3>
+          <ul>
+            <li>تسريع <strong>NVIDIA NVENC / Intel QSV / AMD AMF</strong> مع رجوع تلقائي آمن إلى CPU.</li>
+            <li>دعم <strong>4K UHD</strong> و<strong>Reels 9:16</strong> و<code>24–60fps</code> وملفات <strong>3D LUT (.cube)</strong>.</li>
+            <li>تثبيت اهتزاز <code>VidStab</code>، تبطيء <code>0.5x</code>، عناوين عربية PNG، و<code>Sidechain Auto-Ducking</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. مونتاج شبه آلي وتكامل NLE</h3>
+          <ul>
+            <li>تحكم بشري كامل: Trim، تقسيم اللقطة (Split)، Undo/Redo، سرعة، لون لكل لقطة، وإعادة ربط الملفات المفقودة.</li>
+            <li><strong>AI Beat Sync:</strong> اكتشاف إيقاع الأغنية (BPM) ومزامنة القصات مع الضربات الموسيقية.</li>
+            <li>تصدير مباشر بدون إعادة ضغط إلى <strong>Premiere XML</strong> و<strong>DaVinci FCPXML</strong> و<strong>EDL</strong>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. أمان سطح المكتب والترخيص المستقل</h3>
+          <ul>
+            <li>عزل صارم: <code>sandbox</code> + <code>contextIsolation</code> + <code>127.0.0.1</code> + مصادقة Session Token.</li>
+            <li>ترخيص مستقل غير متماثل <strong>Ed25519</strong> مرتبط ببصمة الجهاز بدون أي مفاتيح سرية داخل التطبيق.</li>
+            <li>فصل بيانات المستخدم في <code>%APPDATA%</code> مع تعافٍ تلقائي من الأعطال وتعتيم السجلات التشخيصية.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">المعمارية التقنية</h2>
+      <div class="arch-box">
+        <div class="node"><strong>واجهة الاستوديو</strong><span>React 19 + Vite داخل Electron المعزول بدون أي روابط أو خطوط خارجية.</span></div>
+        <div class="node"><strong>الخادم المحلي الآمن</strong><span>Express 5 على 127.0.0.1 فقط مع Token عشوائي وقائمة مسارات مسموحة.</span></div>
+        <div class="node"><strong>محرك ONNX وFFmpeg</strong><span>تحليل CV + Audio VAD + CLIP &amp; YOLOS ONNX + Beat Tracker.</span></div>
+        <div class="node"><strong>التصدير والتغليف</strong><span>4K NVENC + NLE XML/EDL + NSIS Installer &amp; Portable ZIP.</span></div>
+      </div>
+
+      <div class="honest">
+        <strong>الشفافية الهندسية:</strong> التطبيق مصمم كأداة <strong>مونتاج شبه آلي مساعدة</strong> لتسريع الفرز والتجميع مع إبقاء المراجعة اليدوية الكاملة للمصور قبل التسليم النهائي، ولا يجمع أي بيانات أو صور من العملاء.
+      </div>
+    </div>
+
+    <!-- ENGLISH VIEW -->
+    <div id="view-en" class="hidden">
+      <section class="hero">
+        <span class="badge">Standalone Windows x64 Desktop App • 100% Offline Local AI</span>
+        <h1>Zafaf Studio AI — Local Offline Wedding Video Studio</h1>
+        <p>
+          A privacy-first Windows desktop application combining quantized ONNX computer vision (CLIP + YOLOS),
+          automatic BPM beat syncing, GPU-accelerated 4K &amp; 9:16 NVENC mastering, and Premiere Pro / DaVinci Resolve export — with zero cloud uploads.
+        </p>
+        <div class="tags">
+          <span class="tag">Electron + React 19</span>
+          <span class="tag">Node.js + Express 5</span>
+          <span class="tag">ONNX Runtime (CLIP &amp; YOLOS)</span>
+          <span class="tag">FFmpeg + NVIDIA NVENC</span>
+          <span class="tag">Premiere XML / FCPXML / EDL</span>
+          <span class="tag">Offline Ed25519 Licensing</span>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card"><div class="stat-val">100%</div><div class="stat-lbl">Offline Local Processing</div></div>
+        <div class="stat-card"><div class="stat-val">41 / 41</div><div class="stat-lbl">Automated QA Checks Passing</div></div>
+        <div class="stat-card"><div class="stat-val">~1.85s</div><div class="stat-lbl">Packaged Cold Startup</div></div>
+        <div class="stat-card"><div class="stat-val">4K + 9:16</div><div class="stat-lbl">GPU NVENC + AI Smart Reframe</div></div>
+      </section>
+
+      <h2 class="section-title">Core Engineering Pillars</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Local ONNX Vision (Zero Python)</h3>
+          <ul>
+            <li><strong>CLIP Vision (q8):</strong> Assistive wedding chapter classification, aesthetic scoring, and unusable shot flagging.</li>
+            <li><strong>YOLOS Detector (q8):</strong> Local person/couple/cake detection and subject coordinates for 9:16 vertical auto-reframe.</li>
+            <li><strong>SHA-256 Integrity:</strong> Manifest verification and safe model pack updates with automatic rollback.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. GPU-Accelerated Pro Mastering</h3>
+          <ul>
+            <li>Automatic <strong>NVIDIA NVENC / Intel QSV / AMD AMF</strong> detection with graceful CPU fallback.</li>
+            <li><strong>4K UHD</strong>, <strong>9:16 Reels</strong>, <code>24–60fps</code>, custom <strong>.cube 3D LUTs</strong>, and hierarchical seamless <code>xfade</code>.</li>
+            <li>2-pass <code>VidStab</code> stabilization, slow-motion, Arabic/English PNG titles, and <code>sidechaincompress</code> Auto-Ducking.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Semi-Automatic NLE &amp; Interop</h3>
+          <ul>
+            <li>Full human control: Trim, Split at playhead, Undo/Redo, per-clip speed &amp; looks, and missing-source relinking.</li>
+            <li><strong>AI Beat Sync:</strong> Spectral-flux BPM &amp; DP beat tracking snaps timeline cuts directly to music bars.</li>
+            <li>Zero-reencode export to <strong>Premiere Pro XML</strong>, <strong>DaVinci FCPXML</strong>, and <strong>CMX 3600 EDL</strong>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. Desktop Security &amp; Commercial Readiness</h3>
+          <ul>
+            <li>Hardened Electron: <code>sandbox</code>, <code>contextIsolation</code>, <code>127.0.0.1</code> loopback + session token + path allowlist.</li>
+            <li>Offline asymmetric <strong>Ed25519</strong> PC-bound licensing with zero embedded private keys and accessible saved projects.</li>
+            <li>Atomic AppData persistence, crash recovery, PII-redacted support diagnostics, and NSIS + Portable ZIP builds.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">System Architecture</h2>
+      <div class="arch-box">
+        <div class="node"><strong>Sandboxed UI</strong><span>React 19 + Vite inside Electron with zero external fonts or CDNs.</span></div>
+        <div class="node"><strong>Local Backend</strong><span>Express 5 bound strictly to 127.0.0.1 with crypto token auth.</span></div>
+        <div class="node"><strong>ONNX &amp; Signal Engine</strong><span>FFmpeg CV + Audio VAD + CLIP &amp; YOLOS ONNX + Beat Tracker.</span></div>
+        <div class="node"><strong>Mastering &amp; Delivery</strong><span>4K NVENC + Premiere/DaVinci XML + Verified NSIS &amp; Portable ZIP.</span></div>
+      </div>
+
+      <div class="honest">
+        <strong>Honest Scope:</strong> Designed as a human-in-the-loop assistive editing tool — AI scores and chapter labels are estimates that accelerate rough cuts while preserving full manual editorial review prior to client delivery.
+      </div>
+    </div>
+
+    <footer>
+      Zafaf Studio AI v2.0.0 — Standalone Portfolio Case Study (Zero Secrets / Zero Private Keys / Zero Client Data)
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('toggleLang');
+    const ar = document.getElementById('view-ar');
+    const en = document.getElementById('view-en');
+    let isAr = true;
+    btn.addEventListener('click', () => {
+      isAr = !isAr;
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      ar.classList.toggle('hidden', !isAr);
+      en.classList.toggle('hidden', isAr);
+      btn.textContent = isAr ? 'Switch to English' : 'التبديل إلى العربية';
+    });
+  </script>
+</body>
+</html>
